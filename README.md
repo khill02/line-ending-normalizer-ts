@@ -39,3 +39,10 @@ The trade-off: we build an intermediate array of lines. For typical source files
 - Empty string in, empty string out for `convertLineEndings`.
 - A bare `\r` not followed by `\n` is treated as a CR ending; a `\r` followed by `\n` is treated as a single CRLF ending. This means detection never reports a standalone CR for the `\r` in a `\r\n` pair.
 - `convertLineEndings` throws a `RangeError` if `target` is not one of the exported constants, and a `TypeError` if `text` is not a string.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
